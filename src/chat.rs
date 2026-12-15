@@ -36,8 +36,17 @@ pub fn chat() -> Result<(), dialoguer::Error> {
             let n = rand::random_range(0..100);
             if input.eq("滾木") || input.to_ascii_lowercase().eq("roll wood") {
                 match n {
-                    0..50 => output.push_str("什麼？"),
-                    50..100 => output.push_str("我們不是禁止空白字元嗎"),
+                    0..25 => output.push_str("什麼？"),
+                    25..50 => output.push_str("我不是禁止空輸入嗎？"),
+                    50..75 => output.push_str("我到底陷入了怎樣的麻煩？"),
+                    75..100 => output.push_str("為何啥都沒有"),
+                    _ => {}
+                }
+            }
+            else {
+                match n {
+                    0..50 => output.push_str("你在說啥呢？"),
+                    50..100 => output.push_str("我不道啊"),
                     _ => {}
                 }
             }
