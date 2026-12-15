@@ -1,3 +1,6 @@
+#![allow(non_upper_case_globals)]
+
+mod chat;
 use dialoguer::{Select, theme::ColorfulTheme, console::Term};
 
 
@@ -7,15 +10,16 @@ fn main() -> Result<(), dialoguer::Error> {
         let term: Term = Term::stderr();
         term.clear_screen()?;
         let option = ["開始對話", "退出"];
-        println!("正德AI Rmake");
-        let choise = Select::with_theme(&ColorfulTheme::default())
+        eprintln!("正德AI Rmake");
+        let choice = Select::with_theme(&ColorfulTheme::default())
             .default(0)
             .items(&option)
+            .report(false)
             .clear(true)
             .interact()?;
 
-        match choise {
-            0 => todo!("裡面富含Roll wood! 退!"),
+        match choice {
+            0 => chat::chat()?,
             1 => {
                 println!("Oh, bye!");
                 break;
