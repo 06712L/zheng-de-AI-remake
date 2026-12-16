@@ -1,8 +1,7 @@
 #![allow(non_upper_case_globals)]
 
 mod chat;
-use dialoguer::{Select, theme::ColorfulTheme, console::Term};
-
+use dialoguer::{Select, console::Term, theme::ColorfulTheme};
 
 // Main menu
 fn main() -> Result<(), dialoguer::Error> {
@@ -23,7 +22,7 @@ fn main() -> Result<(), dialoguer::Error> {
             1 => {
                 println!("Oh, bye!");
                 break;
-            },
+            }
             _ => panic!("你幹了啥？"),
         }
     }
