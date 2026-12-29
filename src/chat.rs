@@ -67,7 +67,10 @@ pub fn chat() -> Result<(), dialoguer::Error> {
                 sleep(Duration::from_secs(1));
                 match n {
                     0..45 => {
-                        aiprint!(ai_name, "NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO!!!!!!!!!!!!!!!!!!!!");
+                        aiprint!(
+                            ai_name,
+                            "NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO!!!!!!!!!!!!!!!!!!!!"
+                        );
                         aiprint!(ai_name, "GET OUT!!!");
                         sleep(Duration::from_secs(2));
                         return Ok(());
