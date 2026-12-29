@@ -63,6 +63,18 @@ pub fn chat() -> Result<(), dialoguer::Error> {
                     95..100 => output.push_str("使用神秘Manjaro"),
                     _ => {}
                 }
+            } else if input.to_ascii_lowercase().contains("i use arch") {
+                sleep(Duration::from_secs(1));
+                match n {
+                    0..45 => {
+                        aiprint!(ai_name, "NO NO NO NO NO NO NO NO NO NO NO NO NO NO NO!!!!!!!!!!!!!!!!!!!!");
+                        aiprint!(ai_name, "GET OUT!!!");
+                        sleep(Duration::from_secs(2));
+                        return Ok(());
+                    }
+                    45..100 => output.push_str("不! 你應該用Fedora Linux!"),
+                    _ => {}
+                }
             } else {
                 match n {
                     0..50 => output.push_str("你在說啥呢？"),
