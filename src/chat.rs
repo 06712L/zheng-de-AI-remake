@@ -48,9 +48,9 @@ pub fn chat() -> Result<(), dialoguer::Error> {
                 }
             } else if input.contains("我應該使用什麼操作系統")
                 || input
-                    .to_lowercase()
+                    .to_ascii_lowercase()
                     .contains("which operating system should i use")
-                || input.to_lowercase().contains("which os should i use")
+                || input.to_ascii_lowercase().contains("which os should i use")
             {
                 sleep(Duration::from_secs(2));
                 match n {
@@ -73,6 +73,21 @@ pub fn chat() -> Result<(), dialoguer::Error> {
                         return Ok(());
                     }
                     45..100 => output.push_str("不! 你應該用Fedora Linux!"),
+                    _ => {}
+                }
+            } else if input.to_ascii_lowercase().contains("你是誰") {
+                match n {
+                    0..65 => output.push_str("我是正德AI, 由06712L開發"),
+                    65..100 => output.push_str("快用Linux不然窗戶會破裂"),
+                    _ => {}
+                }
+            } else if input.contains("注意事項") {
+                match n {
+                    0..20 => output.push_str("1. 不要直視校長的頭\n2. 不要吃原味芝士雪豹\n3. 接受Linux\n4. 不要吃掉別人的熱狗"),
+                    20..100 => {
+                        sleep(Duration::from_secs(1));
+                        output.push_str("Roll wood");
+                    },
                     _ => {}
                 }
             } else {
